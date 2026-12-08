@@ -6,7 +6,7 @@ RUN go mod download
 COPY . .
 RUN CGO_ENABLED=0 go build -o /out/cortex-worker ./cmd/worker
 
-FROM alpine:3.22
+FROM alpine:3.25
 ARG TESSERACT_PACKS="tesseract-ocr-data-eng"
 RUN apk add --no-cache tesseract-ocr poppler-utils $TESSERACT_PACKS \
     && adduser -D -u 10001 cortex
